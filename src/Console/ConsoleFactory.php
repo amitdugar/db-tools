@@ -38,7 +38,7 @@ final class ConsoleFactory
 
         $app->addCommand(new BackupCommand($runtime, $config));
         $app->addCommand(new RestoreCommand($runtime, $config));
-        $app->addCommand(new VerifyCommand($runtime));
+        $app->addCommand(new VerifyCommand($runtime, $config));
         $app->addCommand(new CollationCommand($runtime, $config));
         $app->addCommand(new ExportCommand($runtime, $config));
         $app->addCommand(new CleanCommand($runtime, $config));

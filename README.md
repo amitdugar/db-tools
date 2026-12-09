@@ -467,6 +467,12 @@ vendor/bin/db-tools restore /backups/mydb.sql.zst.gpg --encryption-password=secr
 vendor/bin/db-tools verify /backups/mydb.sql.zst.gpg --password=secret
 ```
 
+For an archive made with `--encrypt`, `verify` derives the password from the database password. It takes `--db-password`, then `DBTOOLS_PASSWORD`, then the profile's password, so a configured project needs neither:
+
+```bash
+vendor/bin/db-tools verify /backups/mydb-20240501-0100-<random>.sql.zst.gpg
+```
+
 Store the password securely (e.g., in environment variable):
 
 ```php

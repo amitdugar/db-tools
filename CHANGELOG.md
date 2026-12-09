@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.3.8
+
+### Fixed
+
+- **`verify` needed the database password on the command line.** For an archive made with `--encrypt`, it read the password only from `--db-password`, which shows in the process list and the shell history. It now falls back to `DBTOOLS_PASSWORD`, then to the profile's password, as `restore` does. `--profile` picks the profile.
+- **`--quiet` and `--silent` still printed the progress spinner.** The spinner wrote to stderr on every tick, so a scheduled backup mailed its spinner to cron's owner. It now shows only when output is not quiet and stderr is a terminal.
+
 ## v3.3.7
 
 ### Fixed

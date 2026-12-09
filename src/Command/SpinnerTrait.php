@@ -17,6 +17,10 @@ trait SpinnerTrait
      */
     private function createSpinnerCallback(OutputInterface $output, string $message, float $startTime): callable
     {
+        if (!$this->showsSpinner($output)) {
+            return static function (): void {
+            };
+        }
         $charIndex = 0;
 
         return function () use ($message, $startTime, &$charIndex): void {
@@ -33,8 +37,20 @@ trait SpinnerTrait
      */
     private function clearSpinner(OutputInterface $output): void
     {
+        if (!$this->showsSpinner($output)) {
+            return;
+        }
         // Write directly to STDERR to match spinner output
         fwrite(STDERR, "\r" . str_repeat(' ', 50) . "\r");
+    }
+
+    /**
+     * The spinner is for a person at a terminal. It stays off with --quiet or
+     * --silent, and when stderr goes to a file, a pipe or cron's mail.
+     */
+    private function showsSpinner(OutputInterface $output): bool
+    {
+        return $output->getVerbosity() > OutputInterface::VERBOSITY_QUIET && \stream_isatty(STDERR);
     }
 
     /**
